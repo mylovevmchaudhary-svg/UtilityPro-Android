@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UtilityPro - 1000+ Working Tools</title>
+  <meta name="description" content="The ultimate all-in-one utility toolkit with 1000+ fully working tools for text, numbers, colors, dates, math, web dev, crypto, finance, health, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <!-- HEADER -->
+  <header class="app-header">
+    <a class="app-logo" href="#" onclick="APP.showHome(); return false;">
+      <div class="logo-icon">⚡</div>
+      UtilityPro
+    </a>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" 
+             placeholder="Search 1000+ tools... (e.g. base64, BMI, subnet)">
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" onclick="APP.toggleTheme()" title="Toggle Theme" id="themeBtn">☀️</button>
+      <button class="btn-icon" onclick="APP.showFavorites()" title="Favorites">⭐</button>
+      <button class="btn-icon" onclick="APP.toggleMobileSidebar()" title="Menu" id="mobileMenuBtn">☰</button>
+      <span class="tool-count-badge" id="totalToolCount">1150+ Tools</span>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navigation</div>
+      <div id="sidebarCategories">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main">
+    <div id="mainContent">
+      <!-- Dynamic content rendered here -->
+      <div class="flex-center" style="height: 100%;">
+        <div style="text-align:center; color: var(--text3);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">⚡</div>
+          <div>Loading tools...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- TOOL FILES (20 categories × 55+ tools each) -->
+<script src="tools/text-tools.js"></script>
+<script src="tools/number-tools.js"></script>
+<script src="tools/date-tools.js"></script>
+<script src="tools/color-tools.js"></script>
+<script src="tools/math-tools.js"></script>
+<script src="tools/unit-tools.js"></script>
+<script src="tools/web-tools.js"></script>
+<script src="tools/image-tools.js"></script>
+<script src="tools/crypto-tools.js"></script>
+<script src="tools/finance-tools.js"></script>
+<script src="tools/health-tools.js"></script>
+<script src="tools/network-tools.js"></script>
+<script src="tools/code-tools.js"></script>
+<script src="tools/seo-tools.js"></script>
+<script src="tools/social-tools.js"></script>
+<script src="tools/science-tools.js"></script>
+<script src="tools/language-tools.js"></script>
+<script src="tools/misc-tools.js"></script>
+<script src="tools/productivity-tools.js"></script>
+<script src="tools/geography-tools.js"></script>
+<script src="tools/trending-tools.js"></script>
+
+<!-- MAIN APP -->
+<script src="js/app.js"></script>
+
+<!-- MOBILE BOTTOM NAV (Android App Feel) -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+  <button class="bottom-nav-btn active" onclick="APP.showHome()"><span>🏠</span><small>Home</small></button>
+  <button class="bottom-nav-btn" onclick="APP.showCategory('trending')"><span>🔥</span><small>Trending</small></button>
+  <button class="bottom-nav-btn" onclick="document.getElementById('searchInput').focus()"><span>🔍</span><small>Search</small></button>
+  <button class="bottom-nav-btn" onclick="APP.showFavorites()"><span>⭐</span><small>Saved</small></button>
+</nav>
+
+</body>
+</html>
