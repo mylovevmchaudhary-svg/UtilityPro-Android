@@ -2,6 +2,9 @@ package com.utilitypro.toolkit
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
+import android.view.ViewGroup
+import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -60,8 +63,18 @@ fun UtilityProWebView() {
     modifier = Modifier.fillMaxSize(),
     factory = { context ->
       WebView(context).apply {
+        layoutParams = ViewGroup.LayoutParams(
+          ViewGroup.LayoutParams.MATCH_PARENT,
+          ViewGroup.LayoutParams.MATCH_PARENT
+        )
+        setBackgroundColor(android.graphics.Color.parseColor("#0F0F1A"))
         webViewClient = WebViewClient()
-        webChromeClient = WebChromeClient()
+        webChromeClient = object : WebChromeClient() {
+          override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+            Log.d("UtilityProJS", "${consoleMessage?.message()} (${consoleMessage?.sourceId()}:${consoleMessage?.lineNumber()})")
+            return true
+          }
+        }
         settings.apply {
           javaScriptEnabled = true
           domStorageEnabled = true
@@ -73,8 +86,6 @@ fun UtilityProWebView() {
           @Suppress("DEPRECATION")
           allowUniversalAccessFromFileURLs = true
           cacheMode = WebSettings.LOAD_DEFAULT
-          useWideViewPort = true
-          loadWithOverviewMode = true
         }
         loadUrl("file:///android_asset/www/index.html")
         webView = this

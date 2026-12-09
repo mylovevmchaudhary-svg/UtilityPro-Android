@@ -21,6 +21,14 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Validate JavaScript Syntax (All 21 Tool Files + app.js)
+        run: |
+          node --check app/src/main/assets/www/js/app.js
+          for f in app/src/main/assets/www/tools/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 

@@ -2,13 +2,22 @@
 // UtilityPro - App Core (app.js)
 // ==========================================
 
+const _safeStore = {
+  get(k, fallback = null) {
+    try { return localStorage.getItem(k) ?? fallback; } catch { return fallback; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); } catch {}
+  }
+};
+
 const APP = {
   currentView: 'home',
   currentCategory: null,
   currentTool: null,
   searchQuery: '',
-  favorites: JSON.parse(localStorage.getItem('utilpro_favs') || '[]'),
-  history: JSON.parse(localStorage.getItem('utilpro_history') || '[]'),
+  favorites: (() => { try { return JSON.parse(_safeStore.get('utilpro_favs', '[]')); } catch { return []; } })(),
+  history: (() => { try { return JSON.parse(_safeStore.get('utilpro_history', '[]')); } catch { return []; } })(),
   allTools: [],
   categories: [],
 
@@ -212,6 +221,7 @@ const APP = {
     this.currentView = 'category';
     this.currentCategory = catKey;
     this.setActiveSidebarBtn(catKey);
+    document.querySelector('.app-sidebar')?.classList.remove('mobile-open');
 
     const tools = this.allTools.filter(t => t.category === catKey);
 
@@ -541,7 +551,7 @@ const APP = {
       this.favorites.unshift(toolId);
       this.showToast('Added to favorites ⭐', 'success');
     }
-    localStorage.setItem('utilpro_favs', JSON.stringify(this.favorites));
+    _safeStore.set('utilpro_favs', JSON.stringify(this.favorites));
 
     // Update button
     const btn = document.getElementById('favBtn-' + toolId);
@@ -557,7 +567,7 @@ const APP = {
 
   addToHistory(toolId) {
     this.history = [toolId, ...this.history.filter(id => id !== toolId)].slice(0, 20);
-    localStorage.setItem('utilpro_history', JSON.stringify(this.history));
+    _safeStore.set('utilpro_history', JSON.stringify(this.history));
   },
 
   showToast(message, type = '') {
@@ -576,13 +586,13 @@ const APP = {
 
   toggleTheme() {
     const isLight = document.body.classList.toggle('light-theme');
-    localStorage.setItem('utilpro_theme', isLight ? 'light' : 'dark');
+    _safeStore.set('utilpro_theme', isLight ? 'light' : 'dark');
     const btn = document.getElementById('themeBtn');
     if (btn) btn.textContent = isLight ? '🌙' : '☀️';
   },
 
   applySavedTheme() {
-    if (localStorage.getItem('utilpro_theme') === 'light') {
+    if (_safeStore.get('utilpro_theme') === 'light') {
       document.body.classList.add('light-theme');
       const btn = document.getElementById('themeBtn');
       if (btn) btn.textContent = '🌙';
