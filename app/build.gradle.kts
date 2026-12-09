@@ -6,7 +6,7 @@ plugins {
 
 android {
   namespace = "com.utilitypro.toolkit"
-  compileSdk = 35
+  compileSdk = 36
   defaultConfig {
     applicationId = "com.utilitypro.toolkit"
     minSdk = 26
